@@ -2,8 +2,8 @@ export const resultDicesCalculation = (rolls) => {
 
     for(let i = 0; i < rolls.length; i++) {
         const counts = new Map();
-
-        for (const dice of rolls[i]) {
+        const roll = rolls[i];
+        for (const dice of roll) {
             counts.set(dice, (counts.get(dice) || 0) + 1);
         }
 
@@ -17,7 +17,7 @@ export const resultDicesCalculation = (rolls) => {
             if (count === 5) return 50;
         }
 
-        const sorted = [...new Set(rolls[i])].sort((a, b) => a - b);
+        const sorted = [...new Set(roll)].sort((a, b) => a - b);
         if (
             sorted.length === 5 &&
             sorted[4] - sorted[0] === 4
@@ -27,5 +27,7 @@ export const resultDicesCalculation = (rolls) => {
 
         if (hasThree && hasTwo) return 30;
         if (hasThree) return 28;
+
+        return rolls[i].reduce((a, b) => a + b, 0);
     }
 }

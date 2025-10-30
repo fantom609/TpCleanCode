@@ -22,4 +22,8 @@ describe('Yans test', () => {
     it('pass 5 dice have the same value return 35', () => {
         expect(resultDicesCalculation([[1,1,1,1,1], [2,3,4,8,4]])).toBe(50);
     })
+
+    it('no figure', () => {
+        expect(resultDicesCalculation([[1,3,3,4,6], [2,3,4,8,4]])).toBe(17);
+    })
 })
