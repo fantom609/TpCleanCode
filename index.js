@@ -14,6 +14,7 @@ export const resultDicesCalculation = (rolls) => {
             if (count === 4) return 35;
             if (count === 3) hasThree = true;
             if (count === 2) hasTwo = true;
+            if (count === 5) return 50;
         }
 
         const sorted = [...new Set(rolls[i])].sort((a, b) => a - b);
