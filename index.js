@@ -30,16 +30,15 @@ const getCombination = (roll) => {
 };
 
 export const calculateDiceScore = (roll) => {
-        const combination = getCombination(roll);
-
-        switch (combination) {
-            case 'YAMS': return YAMS_POINT;
-            case 'FOUR_SAME': return FOUR_SAME_VALUE_POINT;
-            case 'FULL': return THREE_SAME_AND_PAIR_VALUE_POINT;
-            case 'THREE_SAME': return THREE_SAME_VALUE_POINT;
-            case 'STRAIGHT': return 40;
-            case 'NONE': return roll.reduce((a, b) => a + b, 0);
-        }
+    const combination = getCombination(roll);
+    switch (combination) {
+        case 'YAMS': return YAMS_POINT;
+        case 'FOUR_SAME': return FOUR_SAME_VALUE_POINT;
+        case 'FULL': return THREE_SAME_AND_PAIR_VALUE_POINT;
+        case 'THREE_SAME': return THREE_SAME_VALUE_POINT;
+        case 'STRAIGHT': return 40;
+        case 'NONE': return roll.reduce((a, b) => a + b, 0);
+    }
 };
 
 export const resultsForAllRolls = (rolls) => {
