@@ -29,7 +29,7 @@ const getCombination = (roll) => {
     return 'NONE';
 };
 
-const calculateDiceScore = (roll) => {
+export const calculateDiceScore = (roll) => {
         const combination = getCombination(roll);
 
         switch (combination) {
@@ -43,8 +43,9 @@ const calculateDiceScore = (roll) => {
 };
 
 export const resultsForAllRolls = (rolls) => {
+    let score = 0;
     for (const roll of rolls) {
-        return calculateDiceScore(roll);
+        score += calculateDiceScore(roll);
     }
-    return 0;
+    return score;
 };
