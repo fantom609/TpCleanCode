@@ -26,4 +26,13 @@ describe('Yans test', () => {
     it('no figure', () => {
         expect(calculateDiceScore([1,3,3,4,6])).toBe(17);
     })
+
+    it.each([
+        [[[1,1,1,1,1],[1,3,3,4,6]], 67],
+        [[[1,1,1,1,1],[2,2,2,4,4]], 80],
+        [[[2,2,2,2,5],[2,2,2,2,5]], 70],
+        [[[1,2,3,4,5],[2,2,2,4,4]], 70],
+    ])("add results value %s results %s", (input, output) => {
+        expect(resultsForAllRolls(input)).toBe(output)
+    })
 })
