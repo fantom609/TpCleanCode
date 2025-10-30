@@ -2,11 +2,16 @@ import { describe, expect, it } from "vitest";
 
 import { resultDicesCalculation } from "./index";
 describe('Yans test', () => {
+
     it('pass 3 dice have the same value return 28', () => {
         expect(resultDicesCalculation([[2,2,2,4,5], [2,3,4,8,4]])).toBe(28);
     })
 
     it('pass 4 dice have the same value return 35', () => {
-        expect(resultDicesCalculation([[2,2,2,4,5], [2,3,4,8,4]])).toBe(28);
+        expect(resultDicesCalculation([[2,2,2,2,5], [2,3,4,8,4]])).toBe(35);
+    })
+
+    it('pass 3 dice have the same and 2 dice have the same value return 30', () => {
+        expect(resultDicesCalculation([[2,2,2,4,4], [2,3,4,8,4]])).toBe(30);
     })
 })
