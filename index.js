@@ -8,36 +8,43 @@ const FOUR_SAME_VALUE_POINT = 35
 const THREE_SAME_VALUE_POINT = 28
 const THREE_SAME_AND_PAIR_VALUE_POINT = 30
 
-export const resultDicesCalculation = (rolls) => {
-
-    for(let i = 0; i < rolls.length; i++) {
-        const counts = new Map();
-        const roll = rolls[i];
-        for (const dice of roll) {
-            counts.set(dice, (counts.get(dice) || 0) + 1);
-        }
-
-        let hasThree = false;
-        let hasTwo = false;
-
-        for (const count of counts.values()) {
-            if (count === FOUR_SAME_VALUE) return FOUR_SAME_VALUE_POINT;
-            if (count === THREE_SAME_VALUE) hasThree = true;
-            if (count === PAIR_VALUE) hasTwo = true;
-            if (count === YAMS_VALUE) return YAMS_POINT;
-        }
-
-        const sorted = [...new Set(roll)].sort((a, b) => a - b);
-        if (
-            sorted.length === 5 &&
-            sorted[4] - sorted[0] === 4
-        ) {
-            return 40;
-        }
-
-        if (hasThree && hasTwo) return THREE_SAME_AND_PAIR_VALUE_POINT;
-        if (hasThree) return THREE_SAME_VALUE_POINT;
-
-        return rolls[i].reduce((a, b) => a + b, 0);
+const getCombination = (roll) => {
+    const frequency = new Map();
+    for (const dice of roll) {
+        frequency.set(dice, (frequency.get(dice) || 0) + 1);
     }
-}
+
+    const sorted = [...new Set(roll)].sort((a, b) => a - b);
+
+    const values = [...frequency.values()];
+    const hasThree = values.includes(THREE_SAME_VALUE);
+    const hasTwo = values.includes(PAIR_VALUE);
+
+    if (values.includes(YAMS_VALUE)) return 'YAMS';
+    if (values.includes(FOUR_SAME_VALUE)) return 'FOUR_SAME';
+    if (sorted.length === 5 && sorted[4] - sorted[0] === 4) return 'STRAIGHT';
+    if (hasThree && hasTwo) return 'FULL';
+    if (hasThree) return 'THREE_SAME';
+
+    return 'NONE';
+};
+
+const calculateDiceScore = (roll) => {
+        const combination = getCombination(roll);
+
+        switch (combination) {
+            case 'YAMS': return YAMS_POINT;
+            case 'FOUR_SAME': return FOUR_SAME_VALUE_POINT;
+            case 'FULL': return THREE_SAME_AND_PAIR_VALUE_POINT;
+            case 'THREE_SAME': return THREE_SAME_VALUE_POINT;
+            case 'STRAIGHT': return 40;
+            case 'NONE': return roll.reduce((a, b) => a + b, 0);
+        }
+};
+
+export const resultsForAllRolls = (rolls) => {
+    for (const roll of rolls) {
+        return calculateDiceScore(roll);
+    }
+    return 0;
+};
